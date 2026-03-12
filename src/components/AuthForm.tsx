@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { Eye, EyeOff } from "lucide-react";
 import SocialProviders from "./SocialProviders";
-import {useRouter} from "next/navigation";
+import { useRouter } from "next/navigation";
 
 type Props = {
   mode: "sign-in" | "sign-up";
@@ -64,13 +65,13 @@ export default function AuthForm({ mode, onSubmit }: Props) {
         {mode === "sign-up" && (
           <div className="space-y-1">
             <label htmlFor="name" className="text-caption text-dark-900">
-              Name
+              Full Name
             </label>
             <input
               id="name"
               name="name"
               type="text"
-              placeholder="Enter your name"
+              placeholder="Enter your full name"
               className="w-full rounded-xl border border-light-300 bg-light-100 px-4 py-3 text-body text-dark-900 placeholder:text-dark-500 focus:outline-none focus:ring-2 focus:ring-dark-900/10"
               autoComplete="name"
             />
@@ -109,11 +110,15 @@ export default function AuthForm({ mode, onSubmit }: Props) {
             />
             <button
               type="button"
-              className="absolute inset-y-0 right-0 px-3 text-caption text-dark-700"
+              className="absolute inset-y-0 right-0 flex items-center px-3 text-dark-700 hover:text-dark-900 transition-colors"
               onClick={() => setShow((v) => !v)}
               aria-label={show ? "Hide password" : "Show password"}
             >
-              {show ? "Hide" : "Show"}
+              {show ? (
+                <EyeOff className="h-5 w-5" aria-hidden="true" />
+              ) : (
+                <Eye className="h-5 w-5" aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>
